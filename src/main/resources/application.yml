@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: fabhr-tools
+  config:
+    import: optional:classpath:application-local.yml
+  datasource:
+    url: jdbc:postgresql://localhost:5432/resume_builder
+    username: postgres
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  # Jackson 3 (Boot 4): ISO-8601 dates by default — no write-dates-as-timestamps under serialization
+
+server:
+  port: 8080
+
+app:
+  cors:
+    allowed-origins: http://localhost:4200
+  ai:
+    api-key: ${GEMINI_API_KEY:}
+    base-url: https://generativelanguage.googleapis.com/v1beta
+    model: gemini-2.0-flash
+    fallback-models:
+      - gemini-2.5-flash
+      - gemini-1.5-flash
+      - gemini-2.5-flash-lite

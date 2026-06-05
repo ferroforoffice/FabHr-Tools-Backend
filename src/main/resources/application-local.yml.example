@@ -1,0 +1,6 @@
+# Copy to application-local.yml (gitignored) for local dev without IntelliJ env vars.
+# Get a key: https://aistudio.google.com/app/apikey
+
+app:
+  ai:
+    api-key: paste-your-gemini-api-key-here
